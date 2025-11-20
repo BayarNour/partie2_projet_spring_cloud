@@ -1,0 +1,56 @@
+server:
+  port: 9090
+
+spring:
+  rabbitmq:
+  host: "localhost"
+  port: 5672
+  username: "guest"
+  password: "guest"
+  application:
+    name: poste
+
+  profiles:
+    active: prod
+  config:
+    import: optional:configserver:${CONFIG_SERVICE_URL:http://localhost:9999}
+
+  datasource:
+    url: jdbc:h2:mem:posdb
+  h2:
+    console:
+      enabled: true
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: update
+
+  cloud:
+    config:
+      enabled: false
+    discovery:
+      enabled: true
+
+eureka:
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      defaultZone: ${DISCOVERY_SERVICE_URL:http://eurekaserver:8761/eureka}
+  instance:
+    prefer-ip-address: true
+    hostname: poste-ms
+    lease-renewal-interval-in-seconds: 10
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: '*'
+
+build:
+  version: 1.0
+
+author:
+  name: "nour bayar"
+  email: "nourbayar4@gmail.com"
