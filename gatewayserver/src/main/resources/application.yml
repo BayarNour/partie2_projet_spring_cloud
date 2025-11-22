@@ -1,0 +1,41 @@
+server:
+  port: 8888
+spring:
+  application:
+    name: gatewayserver
+  cloud:
+    config:
+      enabled: false
+    discovery:
+      enabled: true
+    gateway:
+#      routes:
+#        - id: poste
+#          uri: lb://POSTE-MICROSERVICE
+#          predicates:
+#            - Path=/api/postes/**
+#        - id: employe
+#          uri: lb://EMPLOYE
+#          predicates:
+#            - Path=/api/employes/**
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
+management:
+  endpoints:
+    web:
+      exposure:
+        include: '*'
+  endpoint:
+    gateway:
+      enabled: true
+eureka:
+  client:
+    register-with-eureka: true
+    fetch-registry: true
+    service-url:
+      defaultZone: ${DISCOVERY_SERVICE_URL:http://eurekaserver:8761/eureka}
+  instance:
+    prefer-ip-address: true
+    hostname: gatewayserver
